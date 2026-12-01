@@ -15,6 +15,8 @@ Run `make help` for the full target list; prefer `make` targets over raw command
 - Backend is stdlib-only (`net/http` method routing). Add a dependency only when it earns its place.
 - All API routes live under `/api/`; nginx (Docker) and Vite (local) both proxy that prefix to the backend, so keep the frontend on relative `/api/...` URLs.
 - Placeholder data lives in `backend/main.go` handlers; replace it there when wiring real sources.
+- Sprint scorecard data is `backend/sprints.json`, embedded via `go:embed`; editing it needs a backend rebuild.
+- Frontend nav is hash-based (`#home`, `#sprints`) in `App.vue`, no router dependency; add a page by adding it to the `pages` map and a nav link.
 - Use npm (not Yarn) in `frontend/`; keep `package-lock.json` committed since the Docker build runs `npm ci`.
 - Ports 4580–4582 were picked to avoid sibling-repo collisions (3000/8080 are taken by employer-of-record, etc.); don't revert to framework defaults. Port references span `main.go`, `backend/Dockerfile`, `nginx.conf`, `vite.config.js`, `docker-compose.yml`, the Makefile, and the README — change them together.
 - The global gitignore excludes `.claude/`; this repo's `.gitignore` re-includes it with `!.claude/`. `settings.local.json` stays ignored.

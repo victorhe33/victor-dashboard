@@ -38,3 +38,19 @@ func TestWidgets(t *testing.T) {
 		t.Error("expected placeholder widgets")
 	}
 }
+
+func TestSprints(t *testing.T) {
+	rec := httptest.NewRecorder()
+	newMux().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/sprints", nil))
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	var body []map[string]any
+	if err := json.NewDecoder(rec.Body).Decode(&body); err != nil {
+		t.Fatalf("sprints.json is not valid JSON: %v", err)
+	}
+	if len(body) == 0 {
+		t.Error("expected sprints")
+	}
+}

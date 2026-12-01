@@ -57,6 +57,11 @@ UI at http://localhost:4582, API at http://localhost:4581. Vite proxies `/api` t
 |-------|---------|
 | `GET /api/health` | `{ "status": "ok", "time": "..." }` |
 | `GET /api/widgets` | Placeholder widget list |
+| `GET /api/sprints` | Sprint scorecard from `backend/sprints.json` |
+
+## Sprint data
+
+The Sprints tab reads `backend/sprints.json`, which is embedded into the Go binary (no database yet). Edit the file, then `make up-backend` to pick it up. Each entry: `sprint`, `start`, `points`, `days` (days worked), `team_avg`, `team_rate` (team points per day), and optional `in_progress`.
 
 ## Tests
 

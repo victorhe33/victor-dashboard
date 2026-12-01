@@ -1,0 +1,11 @@
+[
+  { "sprint": 39, "start": "2026-08-03", "points": 5, "days": 9, "team_avg": 11.3, "team_rate": 1.26 },
+  { "sprint": 40, "start": "2026-08-17", "points": 2, "days": 10, "team_avg": 12.3, "team_rate": 1.23 },
+  { "sprint": 41, "start": "2026-08-31", "points": 3, "days": 8, "team_avg": 8.8, "team_rate": 1.38 },
+  { "sprint": 42, "start": "2026-09-14", "points": 6, "days": 10, "team_avg": 11.8, "team_rate": 1.18 },
+  { "sprint": 43, "start": "2026-09-28", "points": 0, "days": 5, "team_avg": 8.0, "team_rate": 0.8 },
+  { "sprint": 44, "start": "2026-10-12", "points": 0, "days": 10, "team_avg": 7.6, "team_rate": 0.97 },
+  { "sprint": 45, "start": "2026-10-26", "points": 11, "days": 9, "team_avg": 8.6, "team_rate": 0.96 },
+  { "sprint": 46, "start": "2026-11-09", "points": 12, "days": 9, "team_avg": 13.0, "team_rate": 1.37 },
+  { "sprint": 47, "start": "2026-11-23", "points": 2, "days": 5, "team_avg": 1.0, "team_rate": 0.29, "in_progress": true }
+]
