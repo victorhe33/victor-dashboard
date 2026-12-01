@@ -1,12 +1,18 @@
 package main
 
 import (
+	_ "embed"
 	"encoding/json"
 	"log"
 	"net/http"
 	"os"
 	"time"
 )
+
+// Sprint scorecard data. Edit sprints.json and rebuild; no database yet.
+//
+//go:embed sprints.json
+var sprintsJSON []byte
 
 type widget struct {
 	ID    string `json:"id"`
@@ -18,7 +24,13 @@ func newMux() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", handleHealth)
 	mux.HandleFunc("GET /api/widgets", handleWidgets)
+	mux.HandleFunc("GET /api/sprints", handleSprints)
 	return mux
+}
+
+func handleSprints(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(sprintsJSON)
 }
 
 func handleHealth(w http.ResponseWriter, _ *http.Request) {

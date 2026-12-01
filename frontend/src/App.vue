@@ -1,44 +1,21 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
+import Home from './views/Home.vue'
+import Sprints from './views/Sprints.vue'
 
-const health = ref(null)
-const widgets = ref([])
-const error = ref(null)
-
-async function getJSON(path) {
-  const res = await fetch(path)
-  if (!res.ok) throw new Error(`${path}: ${res.status}`)
-  return res.json()
-}
-
-onMounted(async () => {
-  try {
-    ;[health.value, widgets.value] = await Promise.all([
-      getJSON('/api/health'),
-      getJSON('/api/widgets'),
-    ])
-  } catch (e) {
-    error.value = e.message
-  }
-})
+const pages = { home: Home, sprints: Sprints }
+const page = ref(location.hash.slice(1) || 'home')
+window.addEventListener('hashchange', () => (page.value = location.hash.slice(1) || 'home'))
+const view = computed(() => pages[page.value] ?? Home)
 </script>
 
 <template>
   <main>
-    <header>
-      <h1>Victor Dashboard</h1>
-      <span class="status" :class="{ ok: health?.status === 'ok' }">
-        API: {{ error ? 'unreachable' : health?.status ?? '…' }}
-      </span>
-    </header>
-
-    <p v-if="error" class="error">{{ error }}</p>
-
-    <section class="grid">
-      <article v-for="w in widgets" :key="w.id" class="card">
-        <h2>{{ w.title }}</h2>
-        <p class="value">{{ w.value }}</p>
-      </article>
-    </section>
+    <nav>
+      <strong>Victor Dashboard</strong>
+      <a href="#home" :class="{ active: page === 'home' }">Home</a>
+      <a href="#sprints" :class="{ active: page === 'sprints' }">Sprints</a>
+    </nav>
+    <component :is="view" />
   </main>
 </template>
