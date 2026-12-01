@@ -16,8 +16,8 @@ make up       # rebuild and start both services
 make help     # list all targets
 ```
 
-- UI: http://localhost:4580
-- API (via the nginx proxy): http://localhost:4580/api/health
+- UI: http://localhost:4582
+- API (via the nginx proxy): http://localhost:4581/api/health
 
 Ports bind to `127.0.0.1` only, so the dashboard isn't reachable from your network.
 
