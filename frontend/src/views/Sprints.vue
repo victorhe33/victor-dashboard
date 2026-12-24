@@ -43,11 +43,11 @@ const labels = computed(() => sprints.value.map((s) => `S${s.sprint}${s.in_progr
 
     <table>
       <thead>
-        <tr><th>Sprint</th><th>Start</th><th>Days</th><th>Points</th><th>Pts/day</th><th>Team avg</th><th>Team pts/day</th></tr>
+        <tr><th>Sprint</th><th>Name</th><th>Start</th><th>Days</th><th>Points</th><th>Pts/day</th><th>Team avg</th><th>Team pts/day</th></tr>
       </thead>
       <tbody>
         <tr v-for="(s, i) in sprints" :key="s.sprint">
-          <td>{{ labels[i] }}</td><td>{{ s.start }}</td><td>{{ s.days }}</td><td>{{ s.points }}</td>
+          <td>{{ labels[i] }}</td><td>{{ s.name }}</td><td>{{ s.start }}</td><td>{{ s.days }}</td><td>{{ s.points }}</td>
           <td>{{ rate(s) }}</td><td>{{ s.team_avg }}</td><td>{{ s.team_rate }}</td>
         </tr>
       </tbody>
