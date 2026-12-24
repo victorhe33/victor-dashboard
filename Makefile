@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help up up-backend up-frontend down logs test dev-backend dev-frontend
+.PHONY: help up up-backend up-frontend down logs test dev dev-backend dev-frontend
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -25,6 +25,9 @@ logs: ## Follow container logs
 
 test: ## Vet and test the backend
 	cd backend && go vet ./... && go test ./...
+
+dev: ## Run the API (:4581) and Vite (:4582) together; Ctrl-C stops both
+	$(MAKE) -j2 dev-backend dev-frontend
 
 dev-backend: ## Run the Go API on :4581
 	cd backend && go run .

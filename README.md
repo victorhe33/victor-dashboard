@@ -30,7 +30,8 @@ Ports bind to `127.0.0.1` only, so the dashboard isn't reachable from your netwo
 | `make down` | Stop the stack |
 | `make logs` | Follow container logs |
 | `make test` | `go vet` + `go test` the backend |
-| `make dev-backend` / `make dev-frontend` | Run locally without Docker |
+| `make dev` | Run the API and Vite dev server together, without Docker |
+| `make dev-backend` / `make dev-frontend` | Run one of them locally |
 
 Plain `make` prints the target list. Docker targets wrap `docker compose`, so any compose command still works directly.
 
@@ -45,8 +46,11 @@ To pick up code changes, rerun `make up` (or `make up-backend` / `make up-fronte
 ```sh
 cd frontend && npm install   # first time only
 
-make dev-backend    # terminal 1
-make dev-frontend   # terminal 2
+make dev            # API + Vite in one terminal; Ctrl-C stops both
+
+# or one per terminal
+make dev-backend
+make dev-frontend
 ```
 
 UI at http://localhost:4582, API at http://localhost:4581. Vite proxies `/api` to `http://localhost:4581` (set `API_URL` to change it). These ports don't overlap with the Docker stack, so both can run at once.
