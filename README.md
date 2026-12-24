@@ -61,7 +61,7 @@ UI at http://localhost:4582, API at http://localhost:4581. Vite proxies `/api` t
 
 ## Sprint data
 
-The Sprints tab reads `backend/sprints.json`, which is embedded into the Go binary (no database yet). Edit the file, then `make up-backend` to pick it up. Each entry: `sprint`, `start`, `points`, `days` (days worked), `team_avg`, `team_rate` (team points per day), and optional `in_progress`.
+The Sprints tab reads `backend/sprints.json`, which is embedded into the Go binary (no database yet). Edit the file, then `make up-backend` to pick it up. Each entry: `sprint`, `name` (Jira sprint name without the `PTCALC NN - ` prefix), `start`, `points`, `days` (days worked), `team_avg`, `team_rate` (team points per day), and optional `in_progress`.
 
 ## Tests
 
